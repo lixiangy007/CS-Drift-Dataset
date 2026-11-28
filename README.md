@@ -1,27 +1,26 @@
-# CS-Drift-Dataset
-This repository provides the processed CS-Drift dataset used in the experiments of our manuscript.
 
-## Dataset structure
+# CS-Drift-Dataset
+
+This repository provides the anonymized raw PCAP files of the CS-Drift dataset for encrypted Cobalt Strike traffic detection under distribution drift.
+
+## Dataset Structure
+
+`CS_Drift_Pcap.zip` contains session-level PCAP files that have been pre-partitioned into training, validation, and test sets.
 
 - `Train/`: training set
 - `Val/`: validation set
-- `Test_A/`: in-distribution test set
-- `Test_B/`: temporal drift scenario
-- `Test_C/`: version-related drift scenario
-- `Test_D/`: TLS 1.3 compound drift scenario
+- `Test/`: test sets
+  - `TestA/`: in-distribution test set
+  - `TestB/`: temporal drift scenario
+  - `TestC/`: version-related drift scenario
+  - `TestD/`: TLS 1.3 compound drift scenario
 
-For each split:
+Each PCAP file corresponds to an individual network session. The dataset splits are consistent with those used in our experiments.
 
-- `*_x_cs.pkl`: processed model inputs
+## Data Anonymization
 
-- `*_y_cs.pkl`: corresponding labels
-
-  
-
-## Raw PCAP Files
-
-`CS_Drift_raw_pcap.zip` contains the raw PCAP files from which the processed CS-Drift dataset was constructed. IP addresses and port numbers have been anonymized, and all TLS payloads remain encrypted.
+IP addresses and port numbers have been anonymized, and all TLS payloads remain encrypted.
 
 ## Notes
 
-The repository contains the processed and anonymized data used for model training and evaluation. Raw network traffic files are not publicly released because they may contain security-sensitive information.
+The dataset is provided for academic research on encrypted malicious traffic detection and concept drift.
